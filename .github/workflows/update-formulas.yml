@@ -1,7 +1,8 @@
 name: Update formulas
 
 # Checks each formula's project for a newer GitHub release and, if there is
-# one, points the formula at the new tag's source tarball and commits.
+# one, points the formula at the new tag's source tarball and merges the change
+# through a pull request (main only takes PRs).
 on:
   schedule:
     - cron: "17 6 * * *"
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update:
@@ -39,5 +41,12 @@ jobs:
           sed -i -E "s|^  url \".*\"|  url \"$url\"|; s|^  sha256 \".*\"|  sha256 \"$sha\"|" "$FORMULA"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="formula/${{ matrix.formula }}-$tag"
+          git switch -c "$branch"
           git commit -am "${{ matrix.formula }} $tag"
-          git push
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "${{ matrix.formula }} $tag" \
+            --body "Points ${{ matrix.formula }} at $REPO $tag."
+          gh pr merge "$branch" --squash --delete-branch
+          git switch main
