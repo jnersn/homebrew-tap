@@ -16,10 +16,12 @@ brew trust jnersn/tap
 
 | Formula | Description |
 | --- | --- |
+| [app-store-listing](https://github.com/jnersn/app-store-listing) | Keep an iOS or macOS App Store listing in Git and sync it with App Store Connect |
 | [store-previews](https://github.com/jnersn/store-previews) | Render App Store preview images from screenshots and a JSON config |
 
 Formulas install from the tagged release source. store-previews is compiled,
-so it needs Xcode or the Command Line Tools. A scheduled workflow updates each
+so it needs Xcode or the Command Line Tools; app-store-listing is a Python
+script and uses the system `python3` and `openssl`. A scheduled workflow updates each
 formula when its project publishes a new release.
 
 [web-brand-assets](https://github.com/jnersn/web-brand-assets) moved to npm:
