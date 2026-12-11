@@ -21,6 +21,8 @@ jobs:
         include:
           - formula: store-previews
             repo: jnersn/store-previews
+          - formula: app-store-listing
+            repo: jnersn/app-store-listing
     steps:
       - uses: actions/checkout@v4
       - name: Update ${{ matrix.formula }}
